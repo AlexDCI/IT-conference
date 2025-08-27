@@ -1,0 +1,146 @@
+/* Общие стили для форм */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Стили для labels */
+label {
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+/* Базовые стили для полей ввода */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  font-family: var(--font-sans);
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--color-blue-200);
+  border-radius: 0.5rem;
+  background-color: var(--color-blue-100);
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+/* Плейсхолдер */
+::placeholder {
+  color: var(--color-blue-400);
+  opacity: 0.8;
+}
+
+/* Состояния полей */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-blue-400);
+  box-shadow: 0 0 0 3px var(--shadow-focus);
+  background-color: var(--color-blue-200);
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: var(--color-blue-300);
+}
+
+/* Выпадающий список */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%230284c7'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1.2em;
+}
+
+/* Кастомные чекбоксы и радиокнопки */
+input[type="checkbox"],
+input[type="radio"] {
+  appearance: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid var(--color-blue-300);
+  margin-right: 0.5rem;
+  position: relative;
+  top: 0.2rem;
+  transition: all 0.2s ease;
+}
+
+input[type="checkbox"] {
+  border-radius: 0.25rem;
+}
+
+input[type="radio"] {
+  border-radius: 50%;
+}
+
+/* Состояния для чекбоксов и радиокнопок */
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+  border-color: var(--color-blue-600);
+  background-color: var(--color-blue-500);
+}
+
+input[type="checkbox"]:checked::before {
+  content: "✓";
+  position: absolute;
+  color: white;
+  font-size: 0.9rem;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+input[type="radio"]:checked::before {
+  content: "";
+  position: absolute;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: white;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Группировка чекбоксов/радиокнопок */
+.field-group {
+  display: flex;
+  gap: 1rem;
+  margin: 0.5rem 0;
+}
+
+.field-group label {
+  display: inline-flex;
+  align-items: center;
+  font-weight: normal;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+/* Состояния при наведении */
+input[type="checkbox"]:hover,
+input[type="radio"]:hover {
+  border-color: var(--color-blue-400);
+  box-shadow: 0 0 0 3px var(--shadow-focus);
+}
+
+/* Отключенные состояния */
+input:disabled,
+textarea:disabled,
+select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,8 +1,35 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" dir="ltr">
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}My Site{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Gemeinde Conference Shramberg 2026{% endblock %}</title>
+
+    <!-- Favicon и Apple Touch Icons -->
+    <link rel="icon" href="{% static 'images/favicon.ico' %}" />
+    <link rel="apple-touch-icon" sizes="57x57" href="{% static 'images/apple-icon-57x57.png' %}">
+    <link rel="apple-touch-icon" sizes="60x60" href="{% static 'images/apple-icon-60x60.png' %}">
+    <link rel="apple-touch-icon" sizes="72x72" href="{% static 'images/apple-icon-72x72.png' %}">
+    <link rel="apple-touch-icon" sizes="76x76" href="{% static 'images/apple-icon-76x76.png' %}">
+    <link rel="apple-touch-icon" sizes="114x114" href="{% static 'images/apple-icon-114x114.png' %}">
+    <link rel="apple-touch-icon" sizes="120x120" href="{% static 'images/apple-icon-120x120.png' %}">
+    <link rel="apple-touch-icon" sizes="144x144" href="{% static 'images/apple-icon-144x144.png' %}">
+    <link rel="apple-touch-icon" sizes="152x152" href="{% static 'images/apple-icon-152x152.png' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'images/apple-icon-180x180.png' %}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{% static 'images/android-icon-192x192.png' %}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/favicon-32x32.png' %}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{% static 'images/favicon-96x96.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon-16x16.png' %}">
+    <link rel="manifest" href="{% static 'images/manifest.json' %}">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" href="{% static 'images/ms-icon-144x144.png' %}">
+    <meta name="theme-color" content="#ffffff">
+
+
+
+
+    <!-- Встроенные стили (лучше перенести в CSS, но оставим для примера) -->
     <style>
         nav a {
             margin-right: 15px;
@@ -12,42 +39,130 @@
             color: #444;
         }
     </style>
+
+    <!-- Подключаем CSS -->
+    <link rel="stylesheet" href="{% static 'css/fonts.css' %}">    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/forms.css' %}">
 </head>
-<body>
-    <nav>
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'about' %}">About</a>
-        <a href="{% url 'conference' %}">Conference</a>
-        {% if request.session.participant_id %}
-            {% if current_participant %}
-                <span class="user-info">
-                    Sie sind eingeloggt als: <b>{{ current_participant.full_name }}</b>
-                </span>
+<body class="bg-blue-100">
+
+    <!-- Кнопка "Пропустить навигацию" -->
+    <a href="#main-content" class="skip-link">Zum Inhalt springen</a>
+
+    <!-- Основная навигация -->
+    <nav aria-label="Hauptnavigation" class="mb-8">
+        <div class="container">
+        <a href="{% url 'home' %}" class="logo">
+            <span>Schramberg - 2026</span>
+            <span>Gemeinde-Konferenz</span>
+        </a>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Konferenz</a>
+            <a href="{% url 'about' %}">Über uns</a>
+            <a href="{% url 'conference' %}">Information</a>
+            {% if request.session.participant_id %}
+                {% if current_participant %}
+                    <span class="user-info" aria-live="polite">
+                        Sie sind eingeloggt als: <b>{{ current_participant.full_name }}</b>
+                    </span>
+                {% endif %}
+                <form action="{% url 'participant_logout' %}" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button 
+                        type="submit" 
+                        class="btn btn-danger" 
+                        style="background: none; border: none; color: blue; cursor: pointer;"
+                        aria-label="Abmelden">
+                        Logout
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'participant_login' %}">Login</a>
             {% endif %}
-            <form action="{% url 'participant_logout' %}" method="post" style="display: inline;">
-                {% csrf_token %}
-                <button type="submit" class="btn btn-danger" style="background: none; border: none; color: blue; cursor: pointer;">Logout</button>
-            </form>
-        {% else %}
-            <a href="{% url 'participant_login' %}">Login</a>
-        {% endif %}
+        </div>
+        <button 
+            class="mobile-menu-btn" 
+            aria-expanded="false" 
+            aria-controls="mobile-menu" 
+            aria-label="Navigation einblenden">
+            ☰
+        </button>
+        </div>
     </nav>
-
-    <hr>
-
-    {% if messages %}
-      <div>
-        {% for message in messages %}
-          <div class="alert alert-{{ message.tags }}">
-            {{ message }}
-          </div>
-        {% endfor %}
-      </div>
-    {% endif %}
-
-    <div>
-        {% block content %}
-        {% endblock %}
+    <!-- Мобильное меню -->
+    <div 
+        class="mobile-menu" 
+        id="mobile-menu" 
+        role="dialog" 
+        aria-modal="true" 
+        aria-label="Mobile Navigation" 
+        hidden>
+        <div class="mobile-menu-header">
+            <div class="logo">
+                <span>Shramberg - 2026</span>
+                <span>Gemeinde Conference</span>
+            </div>
+            <button class="mobile-menu-close" aria-label="Menü schließen">✕</button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'conference' %}">Conference</a>
+            {% if request.session.participant_id %}
+                {% if current_participant %}
+                    <span class="user-info" aria-live="polite">
+                        Sie sind eingeloggt als: <b>{{ current_participant.full_name }}</b>
+                    </span>
+                {% endif %}
+                <form action="{% url 'participant_logout' %}" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button 
+                        type="submit" 
+                        class="btn btn-danger" 
+                        style="background: none; border: none; color: blue; cursor: pointer;"
+                        aria-label="Abmelden">
+                        Logout
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'participant_login' %}">Login</a>
+            {% endif %}
+        </div>
     </div>
+
+    <!-- Разделитель -->
+    <!--<hr>-->
+
+    <!-- Основной контент -->
+    <main id="main-content" role="main">
+        {% if messages %}
+            <div aria-live="polite" class="messages">
+                {% for message in messages %}
+                    <div 
+                        class="alert alert-{{ message.tags }}" 
+                        role="alert"
+                        {% if message.tags == 'error' %}aria-atomic="true"{% endif %}>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <section>
+            {% block content %}
+            {% endblock %}
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer" role="contentinfo">
+        <a href="/agb">AGB</a>
+        <a href="/impressum">Impressum</a>
+        <a href="/datenschutz">Datenschutz</a>
+    </footer>
+
+    <!-- Подключаем JS -->
+    <script src="{% static 'js/script.js' %}"></script>
 </body>
 </html>

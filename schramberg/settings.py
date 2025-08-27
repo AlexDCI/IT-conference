@@ -130,6 +130,11 @@ STATIC_URL = '/static/'
 
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
+# Дописал: Папки, откуда Django берёт статические файлы (в разработке и при collectstatic)
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',  # ← путь к папке /static
+]
+
 
 
 # Default primary key field type

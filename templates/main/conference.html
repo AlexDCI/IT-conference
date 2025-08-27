@@ -1,64 +1,332 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}Conference{% endblock %}
 
 {% block content %}
-<h1>Conference Info</h1>
-<hr>
-
-  <div>
-    <a href="{% url 'participant_login' %}">Zur Registrierung</a>
-    
-    {% if user.is_authenticated and user.is_staff %}
-      | <a href="{% url 'admin_dashboard' %}">Admin-Dashboard</a>
-    {% endif %}
-  </div>
-  <hr>
-<p>Pfingstkonferenz 7.–13. Juni 2026 in Schramberg-Sulgen
-Thema: Gemeinschaft in Heiligkeit und Erwartung der Ankunft unseres Herrn (1. Thessalonicher).
-
-Ort: Familienbildungs- und Feriendorf Eckenhof, Dr.-Helmut-Junghans-Str. 50, 78713 Schramberg-Sulgen
-Anreise: 7. Juni ab 14 Uhr
-Unterbringung: Häuser mit 6 Betten, Verpflegung teils gemeinsam, Bettwäsche wird gestellt.
-
-Kosten pro Nacht:
-
-Erwachsene 37 € (Einzelzimmer 45 €)
-
-Kinder ab 3 Jahre ermäßigt, unter 2 Jahre frei
-
-Versammlungszeiten:
-
-Morgens 10:00 Uhr
-
-Abends 19:30 Uhr
-
-Kinderdienst und verschiedene Freizeitaktivitäten werden angeboten.
-
-Kontakt bei Anreiseproblemen:
-Michael Fürtsch 0176 2153 4928
-Gerhard Hirstein 0160 9450 2037
-
-</p>
-<p>
-    Programm der Pfingstkonferenz 7.–13. Juni 2025:
-
-7. Juni (Sa): Anreise ab 14 Uhr, Abendversammlung 19:30
-
-8. Juni (So): Morgens Versammlung, nachmittags Freizeit, Abendversammlung
-
-9. Juni (Mo): Morgens Versammlung, Aktivitäten (z.B. Bogenschießen), Abendversammlung
-
-10. Juni (Di): Morgens Versammlung, Evangelium in Villingen, Gebetsversammlung abends
-
-11. Juni (Mi): Morgens Versammlung, Freizeit, Abendversammlung
-
-12. Juni (Do): Morgens Versammlung, Taufe, Grillen, Zeugnisse, Singen am Abend
-
-13. Juni (Fr): Morgens Versammlung, Abschluss
 
 
-</p>
+<main class="container py-12">
+  <!-- Hero Section -->
+  <section class="hero-section-2 text-white py-16 px-6 rounded-lg shadow-xl mb-8 text-center">
+    <h1 class="text-white text-center text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6">Herzlich willkommen</h1>
+    <p class="text-white text-center text-base sm:text-lg md:text-2xl lg:text-3xl mb-6 sm:mb-8 md:mb-10 max-w-2xl mx-auto">zur Pfingstkonferenz</p>
+    <p class="text-white text-center text-lg mb-8 max-w-2xl mx-auto">
+      Liebe Geschwister,
+      zu unserer Pfingstkonferenz 2024 laden wir wieder ganz herzlich ein. Das Feriendorf ist durch seine abgeschlossene Lage und den vielen Spielmöglichkeiten besonders für Familien mit Kindern geeignet.
+      Wir freuen uns über jeden, der kommt!
+    </p>
+    <a href="{% url 'participant_login' %}" class="btn-lg btn-primary btn-anmelden inline-flex mx-auto">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+      </svg>
+      Anmelden
+    </a>
+  </section>
+
+  <!-- Details -->
+
+  <section class="grid md:grid-cols-3 gap-8 mb-8">
+    <!-- Где -->
+    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+      <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+      </div>
+      <h3 class="text-xl font-semibold text-gray-800 mb-3">Wo</h3>
+        <p><strong>Feriendorf „Eckenhof“</strong></p>
+        <p>Dr.-Helmut-Junghans-Str. 50, 78713 Schramberg-Sulgen</p>
+        <p>
+          <a href="https://maps.google.com/?q=Dr.-Helmut-Junghans-Str.+50,+78713+Schramberg-Sulgen" target="_blank" class="text-blue-600 hover:underline text-sm">Auf Google Maps anzeigen</a>
+        </p>              
+    </div>
+
+    <!-- когда -->
+    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+      <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7v-5z"/>
+        </svg>
+      </div>
+      <h3 class="text-xl font-semibold text-gray-800 mb-3">Wann</h3>
+        <p><strong>Anreise:</strong>Samstag, 18. Mai 2024 zwischen 15:00 und 18:00 Uhr</p>
+        <p><strong>Abreise:</strong>Freitag, 24. Mai 2024 ab 14:00 Uhr</p>
+    </div>
+
+    <!-- Зарегистрируйтесь -->
+    <div class="bg-white p-6 rounded-lg shadow-md text-center">
+      <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+        </svg>
+      </div>
+      <h3 class="text-xl font-semibold text-gray-800 mb-3">Anmeldung</h3>
+      <p>Die Anmeldung ist ausschließlich online und verbindlich bis zum 20. April 2024 möglich.</p>
+      <a href="{% url 'participant_login' %}" class="btn btn-primary btn-anmelden inline-flex mx-auto">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+        </svg>
+        Anmelden
+      </a>
+                       
+    </div>
+  </section>
+
+  <!-- Details -->
+  <section class="mb-8 flex flex-col md:flex-row items-center gap-10">
+    <div class="md:w-1/2">
+      <img src="{% static 'images/feriendorf_exterior-2.jpg' %}" 
+           alt="Feriendorf Eckenhof im Schwarzwald" 
+           class="rounded-lg shadow-lg w-full h-auto">
+    </div>
+    <div class="md:w-1/2">
+      <h2 class="text-3xl font-bold text-gray-800 mb-4">Unterbringung und Verpflegung</h2>
+        <p class="mb-4">Wir werden in einzelnen Häusern und einem Gästehaus untergebracht sein.
+        <strong>Bettwäsche:</strong> wird vom Feriendorf gestellt. <strong>Handtücher:</strong> bitte mitbringen.</p>
+        <p class="mb-4"><strong>Mittagessen:</strong> nehmen wir gemeinsam im Speisesaal ein. </p>
+        <p class="mb-4"><strong>Fühstück und Abendessen:</strong> müssen die einzelnen Häuser selbst sorgen.</p>
+        <p class="text-gray-600 mb-6">
+          Ob vor Ort oder bequem von zu Hause via Zoom – wir freuen uns auf Ihre Teilnahme!
+        </p>
+
+    </div>
+  </section> 
+  <section class="p-6 py-16 rounded-lg shadow-md text-center mb-8"">
+    <!-- Beiträge und Spenden -->
+        <div class="container py-16">
+            <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                <h2 class="text-3xl md:text-4xl text-center mb-12">Beiträge und Spenden</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-4">Beitrag pro Person</h3>
+                        <table class="w-full text-left">
+                            <tr>
+                                <th class="py-2 px-4 border-b">Kategorie</th>
+                                <th class="py-2 px-4 border-b">Vollzeit</th>
+                                <th class="py-2 px-4 border-b">Teilzeit (pro Tag)</th>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b">Erwachsene (ab 18 Jahre)</td>
+                                <td class="py-2 px-4 border-b">205 €</td>
+                                <td class="py-2 px-4 border-b">37 €</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b">Schüler, Studenten, Auszubildende (ab 16 Jahre)</td>
+                                <td class="py-2 px-4 border-b">140 €</td>
+                                <td class="py-2 px-4 border-b">27 €</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b">Kinder (3 bis 15 Jahre)</td>
+                                <td class="py-2 px-4 border-b">75 €</td>
+                                <td class="py-2 px-4 border-b">17 €</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b">Kleinkinder bis 2 Jahre</td>
+                                <td class="py-2 px-4 border-b">0 €</td>
+                                <td class="py-2 px-4 border-b">0 €</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b">Einzelzimmer (begrenzte Anzahl)</td>
+                                <td class="py-2 px-4 border-b">250 €</td>
+                                <td class="py-2 px-4 border-b">45 €</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b">Tagesgäste – Mittagessen</td>
+                                <td class="py-2 px-4 border-b">10 €</td>
+                                <td class="py-2 px-4 border-b">-</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-4">Ermäßigung und Spenden</h3>
+                        <p class="mb-4">Wir können gerne eine Ermäßigung geben, z.B. für Familien, Alleinerziehende oder Rentner.</p>
+                        <p class="mb-4">Jedoch sind wir auch auf Spenden angewiesen, da die Beiträge die Kosten nicht vollständig abdecken.</p>
+                        <p class="mb-4"><strong>Überweisung:</strong> Bitte überweist den Betrag bis spätestens 13. Mai 2024 auf das Konto:</p>
+                        <p class="font-mono text-sm">
+                            Gemeinde in Reutlingen<br>
+                            IBAN: DE13 640 500 00 0110 1781 90<br>
+                            BIC: SOLADES1REU<br>
+                            Kreissparkasse Reutlingen<br>
+                            Verwendungszweck: „Schramberg 2024“
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+  </section>
+
+  
+
+</main>
+
+
+
+<h2 class="text-center">=== Draft texts ====</h2>
+
+   <!-- Уточнить, что это было и для чего -->
+   <!-- <main id="main-content" role="main">
+        {% if messages %}
+            <div aria-live="polite" class="messages">
+                {% for message in messages %}
+                    <div 
+                        class="alert alert-{{ message.tags }}" 
+                        role="alert"
+                        {% if message.tags == 'error' %}aria-atomic="true"{% endif %}>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    -->
+
+   
+
+
+
+        <!-- Beiträge und Spenden -->
+        <div class="container py-16">
+            <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                <h2 class="text-3xl md:text-4xl text-center mb-12">Beiträge und Spenden</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-4">Beitrag pro Person</h3>
+                        <table class="w-full text-left">
+                            <tr>
+                                <th class="py-2 px-4 border-b">Kategorie</th>
+                                <th class="py-2 px-4 border-b">Vollzeit</th>
+                                <th class="py-2 px-4 border-b">Teilzeit (pro Tag)</th>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b">Erwachsene (ab 18 Jahre)</td>
+                                <td class="py-2 px-4 border-b">205 €</td>
+                                <td class="py-2 px-4 border-b">37 €</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b">Schüler, Studenten, Auszubildende (ab 16 Jahre)</td>
+                                <td class="py-2 px-4 border-b">140 €</td>
+                                <td class="py-2 px-4 border-b">27 €</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b">Kinder (3 bis 15 Jahre)</td>
+                                <td class="py-2 px-4 border-b">75 €</td>
+                                <td class="py-2 px-4 border-b">17 €</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b">Kleinkinder bis 2 Jahre</td>
+                                <td class="py-2 px-4 border-b">0 €</td>
+                                <td class="py-2 px-4 border-b">0 €</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b">Einzelzimmer (begrenzte Anzahl)</td>
+                                <td class="py-2 px-4 border-b">250 €</td>
+                                <td class="py-2 px-4 border-b">45 €</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2 px-4 border-b">Tagesgäste – Mittagessen</td>
+                                <td class="py-2 px-4 border-b">10 €</td>
+                                <td class="py-2 px-4 border-b">-</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-4">Ermäßigung und Spenden</h3>
+                        <p class="mb-4">Wir können gerne eine Ermäßigung geben, z.B. für Familien, Alleinerziehende oder Rentner.</p>
+                        <p class="mb-4">Jedoch sind wir auch auf Spenden angewiesen, da die Beiträge die Kosten nicht vollständig abdecken.</p>
+                        <p class="mb-4"><strong>Überweisung:</strong> Bitte überweist den Betrag bis spätestens 13. Mai 2024 auf das Konto:</p>
+                        <p class="font-mono text-sm">
+                            Gemeinde in Reutlingen<br>
+                            IBAN: DE13 640 500 00 0110 1781 90<br>
+                            BIC: SOLADES1REU<br>
+                            Kreissparkasse Reutlingen<br>
+                            Verwendungszweck: „Schramberg 2024“
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weitere Informationen -->
+        <div class="container py-16">
+            <div class="bg-white p-8 rounded-lg shadow-md">
+                <h2 class="text-3xl md:text-4xl text-center mb-12">Weitere Informationen</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4">Rückfragen</h3>
+                        <p><strong>Michael Fürtsch</strong><br>
+                            Tel. 0176 2153 4928<br>
+                            E-Mail: michaelfuertsch@me.com</p>
+                        <p><strong>Gerhard Hirstein</strong><br>
+                            Tel. 0160 9450 2037<br>
+                            E-Mail: hirstein.gerhard@gmail.com</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4">Rundbrief</h3>
+                        <p>Ein Rundbrief mit weiteren Einzelheiten wird kurz vor der Konferenz per E-Mail verschickt.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold mb-4">Gemeinden</h3>
+                        <p><strong>Die Gemeinde in Pforzheim</strong><br>
+                            Baumstr. 9, 75172 Pforzheim</p>
+                        <p><strong>Die Gemeinde in Reutlingen</strong><br>
+                            Grüner Weg 60, 72766 Reutlingen</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aktivitäten -->
+        <div class="container py-16">
+            <div class="bg-blue-100 p-8 rounded-lg shadow-md">
+                <h2 class="text-3xl md:text-4xl text-center mb-12">Aktivitäten und Gruppen</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-4">Für Familien</h3>
+                        <p class="mb-4">Das Feriendorf bietet viele Möglichkeiten für Kinder und Familien.</p>
+                        <img src="{% static 'images/family_activities.jpg' %}" alt="Familienaktivitäten" class="rounded-lg shadow-lg w-full">
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <h3 class="text-xl font-bold mb-4">Gemeinschaftsgruppen</h3>
+                        <p class="mb-4">Wir haben verschiedene Gruppen für unterschiedliche Altersgruppen und Interessen.</p>
+                        <img src="{% static 'images/worship_group.jpg' %}" alt="Gebetsgruppe" class="rounded-lg shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zoom-Teilnahme -->
+        <div class="container py-16">
+            <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                <h2 class="text-3xl md:text-4xl text-center mb-12">Zoom-Teilnahme</h2>
+                <div class="bg-white p-8 rounded-lg shadow-md max-w-3xl mx-auto text-center">
+                    <p class="mb-6">Eine Teilnahme über Zoom wird auch angeboten. Bitte meldet euch auch dafür an, damit wir die Technik entsprechend vorbereiten können.</p>
+                    <img src="{% static 'images/zoom_participation.jpg' %}" alt="Zoom-Teilnahme" class="mx-auto rounded-lg shadow-lg w-full max-w-lg">
+                </div>
+            </div>
+        </div>
+
+        <!-- Veranstaltungsort -->
+        <div class="container py-16">
+            <div class="bg-white p-8 rounded-lg shadow-md">
+                <h2 class="text-3xl md:text-4xl text-center mb-12">Veranstaltungsort</h2>
+                <div class="bg-gray-50 p-8 rounded-lg shadow-md">
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="md:w-1/2">
+                            <h3 class="text-xl font-bold mb-4">Feriendorf Eckenhof</h3>
+                            <p class="mb-4">Das Feriendorf „Eckenhof“ liegt im malerischen Schwarzwald und bietet eine ruhige und naturnahe Umgebung für unsere Konferenz.</p>
+                            <p class="mb-4">Mit seinen modernen Unterkünften, dem großen Speisesaal und den zahlreichen Aktivitätsmöglichkeiten ist es ideal für eine Gemeindeveranstaltung.</p>
+                            <p><strong>Adresse:</strong> Dr.-Helmut-Junghans-Str. 50, 78713 Schramberg-Sulgen</p>
+                        </div>
+                        <div class="md:w-1/2">
+                            <img src="{% static 'images/conference_hall.jpg' %}" alt="Konferenzsaal" class="rounded-lg shadow-lg w-full">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
 
 
 {% endblock %}

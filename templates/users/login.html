@@ -1,36 +1,38 @@
 
 {% extends "base.html" %}
+{% load static %}
 {% block content %}
 
-<h2>Registrierung / Anmeldung des Teilnehmers</h2>
+<div class="container p-6 max-w-2xl mb-8 bg-white rounded-lg">
+    <h2>Registrierung / Anmeldung des Teilnehmers</h2>
 
-<form method="post" novalidate>
-  {% csrf_token %}
+    <form method="post" novalidate>
+      {% csrf_token %}
 
-  {% for field in form.visible_fields %}
-    <div class="mb-3">
-      <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
-      {{ field }}
-      {% if field.help_text %}
-        <small class="form-text text-muted">{{ field.help_text }}</small>
-      {% endif %}
-      {% for error in field.errors %}
-        <div class="text-danger">{{ error }}</div>
+      {% for field in form.visible_fields %}
+        <div class="mb-3">
+          <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+          {{ field }}
+          {% if field.help_text %}
+            <small class="form-text text-muted">{{ field.help_text }}</small>
+          {% endif %}
+          {% for error in field.errors %}
+            <div class="text-danger">{{ error }}</div>
+          {% endfor %}
+        </div>
       {% endfor %}
-    </div>
-  {% endfor %}
 
-  {% if form.non_field_errors %}
-    <div class="text-danger">
-      {{ form.non_field_errors }}
-    </div>
-  {% endif %}
+      {% if form.non_field_errors %}
+        <div class="text-danger">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
 
-  <button type="submit" class="btn btn-primary">Weiter</button>
-</form>
-<p>
-  <a href="{% url 'participant_password_reset_request' %}">Passwort vergessen?</a>
-</p>
-
+      <button type="submit" class="btn btn-primary">Weiter</button>
+    </form>
+    <p>
+      <a href="{% url 'participant_password_reset_request' %}">Passwort vergessen?</a>
+    </p>
+</div>
 
 {% endblock %}
