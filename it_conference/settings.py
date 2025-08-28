@@ -60,7 +60,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-ROOT_URLCONF = 'schramberg.urls'
+ROOT_URLCONF = 'it_conference.urls'
 
 TEMPLATES = [
     {
@@ -79,7 +79,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'schramberg.wsgi.application'
+WSGI_APPLICATION = 'it_conference.wsgi.application'
 
 
 # Database
