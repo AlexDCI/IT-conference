@@ -1,11 +1,12 @@
 FROM python:3.11-slim
 
 # Установка системных зависимостей
-RUN apt-get update && apt-get install -y build-essential
+RUN apt-get update && apt-get install -y build-essential \
+    && rm -rf /var/lib/apt/lists/*
 
-# Устанавливаем переменные
-ENV PYTHONDONTWRITEBYTECODE 1
-ENV PYTHONUNBUFFERED 1
+# Переменные окружения
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
 
 # Создаем директорию
 WORKDIR /app
@@ -14,13 +15,12 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --upgrade pip && pip install -r requirements.txt
 
-# Копируем проект полностью (включая db.sqlite3)
+# Копируем проект (исключи db.sqlite3 через .dockerignore)
 COPY . .
 
-
-# Собираем статику (очень важно!)
+# Собираем статику
 RUN python manage.py collectstatic --noinput
 
-# Открываем порт и запускаем
+# Открываем порт и запускаем Gunicorn
 EXPOSE 8000
-CMD ["gunicorn", "schramberg.wsgi:application", "--bind", "0.0.0.0:8000"]
+CMD ["gunicorn", "schramberg.wsgi:application", "--bind", "0.0.0.0:8000", "--workers", "2", "--timeout", "120", "--preload"]
